@@ -4,6 +4,9 @@
   "description": "Local middleman escrow platform for buying and selling all social media accounts (Instagram, TikTok, YouTube, X, and more) with encrypted credential handover and manual balance withdrawals.",
   "main": "server/index.js",
   "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js"

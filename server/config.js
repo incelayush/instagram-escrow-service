@@ -7,9 +7,10 @@ import dotenv from 'dotenv';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 export const ROOT_DIR = path.resolve(__dirname, '..');
-export const DATA_DIR = path.join(ROOT_DIR, 'data');
 
 dotenv.config({ path: path.join(ROOT_DIR, '.env') });
+
+export const DATA_DIR = process.env.DATA_DIR || path.join(ROOT_DIR, 'data');
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
