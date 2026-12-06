@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transferly — Social Media Account Escrow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="/" class="brand" data-link="/">
+          <span class="brand-mark" id="nav-brand-mark">T</span>
+          <span class="brand-name" id="nav-brand-name">Transferly</span>
+        </a>
+
+        <div class="nav-search-wrap">
+          <input
+            type="search"
+            id="global-user-search"
+            class="nav-search-input"
+            placeholder="Search trader @username..."
+            autocomplete="off"
+          />
+          <div id="global-search-results" class="search-dropdown hidden"></div>
+        </div>
+
+        <nav class="nav-links" id="nav-links">
+          <a href="/" data-link="/" class="nav-item">Home</a>
+          <a href="/search" data-link="/search" class="nav-item">Traders</a>
+          <a href="/messages" data-link="/messages" class="nav-item auth-only hidden">Messages</a>
+          <a href="/deals" data-link="/deals" class="nav-item auth-only hidden">Deals</a>
+          <a href="/profile" data-link="/profile" class="nav-item auth-only hidden">Profile &amp; Balance</a>
+          <a href="/admin" data-link="/admin" class="nav-item admin-only hidden">Admin Desk</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="notif-wrap auth-only hidden" id="notif-wrap">
+            <button type="button" class="icon-btn" id="notif-bell-btn" title="Notifications">
+              <span aria-hidden="true">&#128276;</span>
+              <span class="notif-badge hidden" id="notif-badge">0</span>
+            </button>
+            <div class="notif-dropdown hidden" id="notif-dropdown">
+              <div class="notif-header">
+                <strong>Notifications</strong>
+                <button type="button" class="link-btn" id="mark-all-read-btn">Mark all read</button>
+              </div>
+              <div id="notif-list" class="notif-list"></div>
+            </div>
+          </div>
+
+          <a href="/login" data-link="/login" class="btn btn-outline-white btn-sm guest-only" id="nav-login-btn">
+            Login
+          </a>
+          <a href="/signup" data-link="/signup" class="btn btn-white btn-sm guest-only" id="nav-signup-btn">
+            Sign Up
+          </a>
+
+          <div class="user-pill auth-only hidden" id="nav-user-pill">
+            <a href="/profile" data-link="/profile" class="user-pill-link">
+              <span class="user-pill-handle" id="nav-username">@user</span>
+              <span class="user-pill-balance" id="nav-balance">$0.00</span>
+            </a>
+            <button type="button" class="btn-logout" id="logout-btn" title="Sign out">Exit</button>
+          </div>
+
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+            &#9776;
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content"></main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong id="footer-brand-name">Transferly</strong>
+          <span class="muted" id="footer-tagline"> — Middleman-Protected Social Media Escrow stored locally on your device.</span>
+        </div>
+        <div class="footer-links">
+          <a href="/" data-link="/">How It Works</a>
+          <a href="/search" data-link="/search">Search @username</a>
+          <a href="/login" data-link="/login" class="guest-only">Login</a>
+          <a href="/signup" data-link="/signup" class="guest-only">Sign Up</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <div id="modal-root" class="modal-root hidden"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

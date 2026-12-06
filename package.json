@@ -1,0 +1,18 @@
+{
+  "name": "transferly-social-escrow",
+  "version": "1.0.0",
+  "description": "Local middleman escrow platform for buying and selling all social media accounts (Instagram, TikTok, YouTube, X, and more) with encrypted credential handover and manual balance withdrawals.",
+  "main": "server/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "ws": "^8.18.0"
+  }
+}
