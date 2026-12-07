@@ -2,6 +2,10 @@ import jwt from 'jsonwebtoken';
 import { config } from './config.js';
 import { db, getUserStats } from './db.js';
 
+export function asyncHandler(fn) {
+  return (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
+}
+
 export function signAuthToken(user) {
   return jwt.sign(
     {
@@ -14,9 +18,9 @@ export function signAuthToken(user) {
   );
 }
 
-export function sanitizeUser(user, { includePrivate = false } = {}) {
+export async function sanitizeUser(user, { includePrivate = false } = {}) {
   if (!user) return null;
-  const stats = getUserStats(user.id);
+  const stats = await getUserStats(user.id);
   const base = {
     id: user.id,
     username: user.username,
@@ -47,7 +51,7 @@ export function sanitizeUser(user, { includePrivate = false } = {}) {
   return base;
 }
 
-export function requireAuth(req, res, next) {
+export async function requireAuth(req, res, next) {
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
   if (!token) {
@@ -55,7 +59,7 @@ export function requireAuth(req, res, next) {
   }
   try {
     const payload = jwt.verify(token, config.jwtSecret);
-    const user = db.prepare('SELECT * FROM users WHERE id = ?').get(Number(payload.sub));
+    const user = await db.get('SELECT * FROM users WHERE id = ?', Number(payload.sub));
     if (!user) {
       return res.status(401).json({ error: 'Account not found' });
     }
@@ -72,7 +76,7 @@ export function requireAdmin(req, res, next) {
       return res.status(403).json({ error: 'Admin access required' });
     }
     next();
-  });
+  }).catch(next);
 }
 
 export function normalizeUsername(raw) {

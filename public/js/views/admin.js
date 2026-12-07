@@ -756,11 +756,10 @@ export async function renderAdmin(container, navigate, queryParams) {
             <div class="card">
               <h3>Database Backup &amp; Demo Data</h3>
               <p class="muted">
-                All accounts, deals, encrypted credentials, chats, withdrawals, and reviews are stored locally on your device inside
-                <code>data/escrow.db</code>. Download a safe snapshot backup anytime:
+                All accounts, deals, encrypted credentials, chats, withdrawals, and reviews are stored safely in your database (PostgreSQL via <code>DATABASE_URL</code> on cloud hosting, or <code>data/escrow.db</code> locally). Download a safe snapshot backup anytime:
               </p>
               <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
-                <button type="button" class="btn btn-primary" id="adm-download-backup-btn">Download Database Backup (.db)</button>
+                <button type="button" class="btn btn-primary" id="adm-download-backup-btn">Download Database Backup</button>
               </div>
               <hr style="border:none;border-top:1px solid var(--border-soft);margin:14px 0;" />
               <p class="muted">
@@ -821,11 +820,15 @@ export async function renderAdmin(container, navigate, queryParams) {
           showToast('Backup failed');
           return;
         }
+        const disp = res.headers.get('content-disposition') || '';
+        const match = disp.match(/filename="?([^"]+)"?/i);
+        const isJson = (res.headers.get('content-type') || '').includes('application/json');
+        const fallbackName = `transferly-backup-${new Date().toISOString().slice(0, 10)}.${isJson ? 'json' : 'db'}`;
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `transferly-backup-${new Date().toISOString().slice(0, 10)}.db`;
+        a.download = match ? match[1] : fallbackName;
         document.body.appendChild(a);
         a.click();
         a.remove();

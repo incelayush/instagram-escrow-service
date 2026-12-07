@@ -44,6 +44,8 @@ if (updatedSecrets) {
 export const config = {
   port: Number(process.env.PORT || 3000),
   dbPath: process.env.DB_PATH || path.join(DATA_DIR, 'escrow.db'),
+  databaseUrl: (process.env.DATABASE_URL || '').trim(),
+  databaseCaCert: (process.env.DATABASE_CA_CERT || '').trim(),
   jwtSecret: process.env.JWT_SECRET || persistedSecrets.jwtSecret,
   encryptionSecret: process.env.ENCRYPTION_SECRET || persistedSecrets.encryptionSecret,
   adminEmail: (process.env.ADMIN_EMAIL || 'admin@transferly.local').trim().toLowerCase(),
